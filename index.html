@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jungle Café Bistro — O experiență pentru simțuri</title>
+<meta name="description" content="Urban jungle bistro în inima Bucureștiului. Bd. 1 Decembrie 1918 nr. 4A, Sector 3. Rezervă o masă sau comandă delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-deep:#0c1410;--bg-card:#131c17;--bg-elevated:#1a241e;
+  --leaf:#4a7c59;--leaf-bright:#6fae6f;--leaf-glow:#a8e6a8;
+  --burgundy:#8b2842;--gold:#d4a574;--gold-bright:#e8c896;
+  --cream:#f4ead5;--text-secondary:#b8b09a;--text-muted:#76705f;
+  --border:rgba(212,165,116,0.18);
+  --fd:'Cormorant Garamond',serif;--fb:'Manrope',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg-deep);color:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+img{display:block;max-width:100%}
+button{font-family:var(--fb);cursor:pointer}
+a{text-decoration:none;color:inherit}
+input,select,textarea{font-family:var(--fb)}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+#nav.scrolled{background:rgba(12,20,16,.92);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom-color:var(--border)}
+.nav-logo{display:flex;flex-direction:column;line-height:1;gap:1px}
+.nav-logo-name{font-family:var(--fd);font-style:italic;font-weight:600;font-size:1.5rem;color:var(--cream);letter-spacing:-.01em}
+.nav-logo-sub{font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--text-muted)}
+.nav-links{display:flex;gap:2.5rem;align-items:center;list-style:none}
+.nav-links a{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary);transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--cream)}.nav-links a:hover::after{width:100%}
+.nav-cta{padding:.5rem 1.4rem;border:1px solid var(--border);background:transparent;color:var(--gold);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;transition:border-color .25s,background .25s;cursor:pointer}
+.nav-cta:hover{border-color:var(--gold);background:rgba(212,165,116,.08)}
+.nav-burger{display:none;background:none;border:none;color:var(--cream);padding:4px;line-height:1;cursor:pointer}
+.nav-burger svg{display:block}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:var(--bg-deep);border-bottom:1px solid var(--border);padding:2rem 5%;z-index:99;flex-direction:column;gap:1.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary)}
+
+/* HERO */
+#hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:flex-end;padding:0 5% 8vh;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('assets/interior-pergola.png') center/cover no-repeat;transform:scale(1.05);animation:imgIn 1.4s cubic-bezier(.16,1,.3,1) both}
+@keyframes imgIn{from{transform:scale(1.05)}to{transform:scale(1)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,16,.38) 0%,rgba(12,20,16,.88) 100%)}
+.hero-palm{position:absolute;top:-40px;right:-30px;width:clamp(280px,38vw,480px);opacity:.13;pointer-events:none;animation:sway 13s ease-in-out infinite;transform-origin:top right}
+@keyframes sway{0%,100%{transform:rotate(0deg)}35%{transform:rotate(1.8deg)}70%{transform:rotate(-1.3deg)}}
+.hero-content{position:relative;z-index:2;max-width:800px;animation:up 1.4s cubic-bezier(.16,1,.3,1) .05s both}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-brand{line-height:.88;margin-bottom:1.6rem}
+.hero-name{font-family:var(--fd);font-style:italic;font-weight:600;font-size:clamp(72px,13vw,118px);color:var(--cream);letter-spacing:-.02em;display:block}
+.hero-sub-name{font-family:var(--fd);font-style:italic;font-weight:500;font-size:clamp(26px,4.5vw,50px);color:var(--gold);margin-left:clamp(1.5rem,3vw,3.5rem);display:block;margin-top:.2rem}
+.hero-tagline{font-weight:300;font-size:clamp(14px,1.5vw,17px);color:var(--text-secondary);margin-bottom:1.4rem;animation:up 1.4s cubic-bezier(.16,1,.3,1) .22s both}
+.hero-status{display:inline-flex;align-items:center;gap:.55rem;margin-bottom:2rem;animation:up 1.4s cubic-bezier(.16,1,.3,1) .3s both}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--burgundy);animation:pulse 2.4s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(139,40,66,.65)}50%{box-shadow:0 0 0 7px rgba(139,40,66,0)}}
+.status-text{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary)}
+.hero-actions{display:flex;gap:1.2rem;align-items:center;animation:up 1.4s cubic-bezier(.16,1,.3,1) .38s both}
+.btn-gold{padding:.72rem 2rem;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;transition:background .25s}
+.btn-gold:hover{background:rgba(212,165,116,.12)}
+.btn-ghost-text{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);background:none;border:none;text-decoration:underline;text-underline-offset:4px;transition:color .25s}
+.btn-ghost-text:hover{color:var(--gold)}
+.hero-addr{position:absolute;bottom:6vh;right:5%;z-index:2;text-align:right;animation:up 1.4s cubic-bezier(.16,1,.3,1) .48s both}
+.hero-addr span{display:block;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);line-height:1.95}
+
+/* DESPRE */
+#despre{padding:8rem 5%;background:var(--bg-card);position:relative;overflow:hidden}
+.manifesto-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.manifesto-img-wrap{position:relative}
+.manifesto-img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.manifesto-monstera{position:absolute;top:-50px;left:-35px;width:200px;opacity:.2;pointer-events:none;animation:sway 11s ease-in-out 1s infinite;transform-origin:top left;filter:blur(.3px)}
+.mani-text{padding-left:1rem}
+.section-label{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:1rem}
+.mani-heading{font-family:var(--fd);font-style:italic;font-weight:600;font-size:clamp(2rem,3.5vw,3rem);color:var(--cream);line-height:1.1;margin-bottom:2rem}
+.mani-body{font-weight:300;font-size:1.02rem;line-height:1.88;color:var(--text-secondary);margin-bottom:2rem}
+.mani-body strong{font-weight:500;color:var(--cream)}
+.mani-sig{font-family:var(--fd);font-style:italic;font-weight:500;font-size:1.15rem;color:var(--gold)}
+
+/* MENIU */
+#meniu{padding:8rem 5%;background:var(--bg-deep)}
+.spec-row{display:flex;gap:1.5rem;overflow-x:auto;padding-bottom:1.5rem;margin-bottom:3rem;scrollbar-width:none}
+.spec-row::-webkit-scrollbar{display:none}
+.spec-card{flex:0 0 190px;position:relative;overflow:hidden}
+.spec-card img{width:190px;height:130px;object-fit:cover;display:block}
+.spec-overlay{position:absolute;bottom:0;left:0;right:0;padding:.55rem .75rem;background:linear-gradient(to top,rgba(12,20,16,.88),transparent)}
+.spec-overlay span{font-family:var(--fd);font-style:italic;font-size:.82rem;color:var(--cream)}
+.menu-tabs{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--border);margin-bottom:2.5rem;scrollbar-width:none}
+.menu-tabs::-webkit-scrollbar{display:none}
+.menu-tab{padding:.7rem 1.3rem;font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--text-muted);background:none;border:none;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.menu-tab:hover{color:var(--cream)}
+.menu-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;animation:tabIn .25s ease both}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.menu-item{display:flex;gap:1rem;padding:1.3rem 1.25rem;border-bottom:1px solid rgba(212,165,116,.06);position:relative;transition:background .2s;align-items:flex-start}
+.menu-item:hover{background:rgba(26,36,30,.9)}
+.menu-thumb{width:80px;height:80px;object-fit:cover;flex-shrink:0}
+.menu-info{flex:1;min-width:0}
+.menu-row{display:flex;align-items:baseline;gap:.4rem;margin-bottom:.3rem}
+.menu-name{font-family:var(--fd);font-style:italic;font-weight:500;font-size:1.22rem;color:var(--cream);flex-shrink:1}
+.menu-leader{flex:1;min-width:.6rem;height:.6rem;border-bottom:1px dotted rgba(212,165,116,.22);transform:translateY(-4px)}
+.menu-price{font-family:var(--fb);font-weight:500;font-size:.92rem;color:var(--gold);white-space:nowrap;flex-shrink:0;letter-spacing:.02em}
+.menu-desc{font-size:12.5px;font-weight:300;color:var(--text-secondary);line-height:1.5;margin-bottom:.3rem}
+.menu-weight{font-size:11px;color:var(--text-muted)}
+.btn-add{margin-top:.6rem;padding:.28rem .85rem;border:1px solid var(--border);background:transparent;color:var(--text-secondary);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;opacity:0;pointer-events:none;transition:border-color .2s,color .2s,opacity .2s,background .2s}
+.menu-item:hover .btn-add{opacity:1;pointer-events:auto}
+.btn-add:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,165,116,.06)}
+
+/* GALERIE */
+#atmosfera{padding:8rem 5%;background:var(--bg-card)}
+.gal-header{margin-bottom:2.5rem}
+.gal-grid{display:grid;grid-template-columns:40% 1fr;grid-template-rows:1fr 1fr;gap:1rem}
+.gal-tall{grid-row:1/3}
+.gal-tall img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.gal-sq img{width:100%;object-fit:cover;aspect-ratio:16/10}
+.gal-caption{font-family:var(--fd);font-style:italic;font-size:.88rem;color:var(--text-secondary);margin-top:.55rem;display:flex;align-items:baseline;gap:.7rem}
+.gal-num{font-family:var(--fb);font-style:normal;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);flex-shrink:0}
+
+/* REZERVARI */
+#rezervari{padding:8rem 5%;background:var(--bg-deep);position:relative}
+.rez-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.rez-form-wrap{position:sticky;top:84px}
+.form-heading{font-family:var(--fd);font-style:italic;font-weight:600;font-size:clamp(1.9rem,3vw,2.7rem);color:var(--cream);margin-bottom:2.2rem;line-height:1.1}
+.fgroup{margin-bottom:1.5rem}
+.fgroup label{display:block;font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.45rem}
+.fgroup input,.fgroup select,.fgroup textarea{width:100%;padding:.65rem 0;background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--cream);font-size:.95rem;font-weight:300;outline:none;transition:border-color .2s;border-radius:0;appearance:none;-webkit-appearance:none}
+.fgroup input::placeholder,.fgroup textarea::placeholder{color:var(--text-muted)}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-bottom-color:var(--gold)}
+.fgroup select option{background:var(--bg-card);color:var(--cream)}
+.fgroup textarea{resize:vertical;min-height:72px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.ferr{display:block;font-size:11.5px;color:var(--burgundy);margin-top:.3rem;min-height:15px;font-weight:400}
+.btn-submit-rez{width:100%;padding:.95rem 2rem;background:var(--burgundy);color:var(--cream);border:none;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin-top:.5rem;transition:opacity .25s}
+.btn-submit-rez:hover{opacity:.85}
+.rez-success{display:none;padding:2.5rem;border:1px solid var(--border);text-align:center}
+.rez-success-h{font-family:var(--fd);font-style:italic;font-weight:600;font-size:1.7rem;color:var(--cream);margin-bottom:1rem;line-height:1.2}
+.rez-success-p{font-weight:300;color:var(--text-secondary);line-height:1.8;margin-bottom:1.5rem;font-size:.95rem}
+.rez-success-p strong{color:var(--cream);font-weight:500}
+.btn-rez-reset{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);text-decoration:underline;text-underline-offset:3px;background:none;border:none;cursor:pointer;transition:color .2s}
+.btn-rez-reset:hover{color:var(--gold)}
+.info-card{background:var(--bg-card);padding:2.5rem;border:1px solid var(--border)}
+.info-card-h{font-family:var(--fd);font-style:italic;font-size:1.2rem;color:var(--cream);margin-bottom:1.5rem}
+.hours-t{width:100%;border-collapse:collapse;margin-bottom:2rem}
+.hours-t tr td{padding:.45rem 0;border-bottom:1px solid rgba(212,165,116,.05)}
+.hours-t td:first-child{font-family:var(--fd);font-style:italic;font-size:.95rem;color:var(--cream)}
+.hours-t td:last-child{font-size:.88rem;font-weight:300;color:var(--text-secondary);text-align:right}
+.info-line{font-size:.88rem;font-weight:300;color:var(--text-secondary);margin-bottom:.4rem;display:block}
+.info-line strong{font-weight:500;color:var(--cream)}
+.info-terasa{margin-top:1.8rem;font-family:var(--fd);font-style:italic;font-size:.95rem;color:var(--gold)}
+
+/* LOCATIE */
+#locatie{padding:8rem 5%;background:var(--bg-card)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem}
+.map-wrap{border:1px solid var(--border);overflow:hidden}
+.map-wrap iframe{display:block;width:100%;height:380px;border:none;filter:saturate(.85)}
+.loc-addr{font-family:var(--fd);font-weight:600;font-size:1.5rem;color:var(--cream);line-height:1.3;margin-bottom:1.3rem}
+.loc-dir{font-weight:300;color:var(--text-secondary);line-height:1.8;margin-bottom:1.8rem;font-size:.93rem}
+.btn-maps{display:inline-block;padding:.7rem 1.7rem;border:1px solid var(--border);color:var(--gold);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;transition:border-color .2s,background .2s}
+.btn-maps:hover{border-color:var(--gold);background:rgba(212,165,116,.06)}
+
+/* FOOTER */
+footer{background:var(--bg-deep);padding:5rem 5% 2.5rem;border-top:1px solid var(--border)}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4rem;padding-bottom:3rem;border-bottom:1px solid rgba(212,165,116,.07);margin-bottom:2.5rem}
+.foot-brand-name{font-family:var(--fd);font-style:italic;font-weight:600;font-size:1.9rem;color:var(--cream);display:block;margin-bottom:.3rem}
+.foot-tagline{font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:1.2rem}
+.foot-copy{font-size:11px;color:var(--text-muted);margin-top:1.5rem;display:block}
+.foot-col-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.2rem;display:block}
+.hours-list{list-style:none}
+.hours-list li{display:flex;justify-content:space-between;padding:.32rem 0;border-bottom:1px solid rgba(212,165,116,.04)}
+.hours-list li span:first-child{font-family:var(--fd);font-style:italic;font-size:.9rem;color:var(--cream)}
+.hours-list li span:last-child{font-size:.83rem;font-weight:300;color:var(--text-secondary)}
+.foot-contact span{font-size:.87rem;font-weight:300;color:var(--text-secondary);display:block;margin-bottom:.4rem}
+.foot-social{display:flex;gap:1.5rem;margin-top:1rem}
+.foot-social a{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+.foot-social a:hover{color:var(--cream)}
+.foot-bottom{display:flex;align-items:center}
+.foot-meta{font-size:10.5px;color:var(--text-muted);letter-spacing:.06em;font-weight:400}
+
+/* CART BUTTON */
+#cart-btn{position:fixed;bottom:2rem;right:2rem;z-index:200;width:52px;height:52px;border-radius:50%;background:var(--bg-elevated);border:1px solid var(--border);color:var(--cream);display:none;align-items:center;justify-content:center;transition:border-color .2s;cursor:pointer}
+#cart-btn.show{display:flex}
+#cart-btn:hover{border-color:var(--gold)}
+.cart-badge{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--gold);color:var(--bg-deep);font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;line-height:1}
+
+/* CART BACKDROP + PANEL */
+.cart-backdrop{position:fixed;inset:0;z-index:300;background:rgba(12,20,16,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-backdrop.open{opacity:1;pointer-events:all}
+#cart-panel{position:fixed;top:0;right:0;bottom:0;z-index:400;width:min(480px,100vw);background:var(--bg-card);border-left:1px solid var(--border);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .38s cubic-bezier(.16,1,.3,1)}
+#cart-panel.open{transform:translateX(0)}
+.cpanel-hdr{padding:1.4rem 2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-shrink:0}
+.cpanel-title{font-family:var(--fd);font-style:italic;font-size:1.35rem;color:var(--cream)}
+.cpanel-close{background:none;border:none;color:var(--text-muted);font-size:1.3rem;cursor:pointer;line-height:1;padding:.2rem;transition:color .2s}
+.cpanel-close:hover{color:var(--cream)}
+.cpanel-body{flex:1;overflow-y:auto;padding:1.5rem 2rem}
+.cart-empty-wrap{text-align:center;padding:3rem 0}
+.cart-empty-msg{font-size:.93rem;font-weight:300;color:var(--text-secondary);line-height:1.7;margin-bottom:1.2rem}
+.cart-empty-msg em{font-family:var(--fd);font-style:italic;font-size:1.05rem}
+.btn-goto-salate{padding:.55rem 1.4rem;border:1px solid var(--border);background:transparent;color:var(--gold);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,background .2s}
+.btn-goto-salate:hover{border-color:var(--gold);background:rgba(212,165,116,.06)}
+.cart-line{display:flex;gap:.9rem;align-items:center;padding:.95rem 0;border-bottom:1px solid rgba(212,165,116,.05)}
+.cart-line-img{width:52px;height:52px;object-fit:cover;flex-shrink:0;background:var(--bg-elevated)}
+.cart-line-name{font-family:var(--fd);font-style:italic;font-size:.97rem;color:var(--cream);margin-bottom:.15rem}
+.cart-line-pp{font-size:.82rem;color:var(--text-muted);font-weight:300}
+.cart-line-right{margin-left:auto;display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.stepper{display:flex;align-items:center;gap:.4rem}
+.stepper-btn{width:24px;height:24px;background:var(--bg-elevated);border:1px solid var(--border);color:var(--cream);font-size:.8rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s;line-height:1}
+.stepper-btn:hover{border-color:var(--gold);color:var(--gold)}
+.stepper-qty{font-size:.85rem;font-weight:500;color:var(--cream);min-width:18px;text-align:center}
+.cart-line-total{font-size:.88rem;font-weight:600;color:var(--gold);min-width:48px;text-align:right}
+.cart-rm{background:none;border:none;color:var(--text-muted);font-size:.9rem;cursor:pointer;padding:.15rem;transition:color .2s;line-height:1}
+.cart-rm:hover{color:var(--burgundy)}
+.cpanel-foot{padding:1.5rem 2rem;border-top:1px solid var(--border);flex-shrink:0}
+.ctotals{margin-bottom:1.2rem}
+.ctotal-row{display:flex;justify-content:space-between;padding:.3rem 0;font-size:.88rem;font-weight:300;color:var(--text-secondary)}
+.ctotal-row.grand{font-size:1rem;font-weight:600;color:var(--cream);border-top:1px solid var(--border);margin-top:.4rem;padding-top:.65rem}
+.btn-checkout{width:100%;padding:.95rem;background:var(--gold);color:var(--bg-deep);border:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:opacity .2s}
+.btn-checkout:hover{opacity:.88}
+
+/* CHECKOUT */
+.checkout-wrap{display:none}
+.checkout-wrap.show{display:block}
+.cart-items-wrap.hide{display:none}
+.co-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:1.3rem}
+.co-field{margin-bottom:1.1rem}
+.co-field label{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.3rem}
+.co-field input{width:100%;padding:.55rem 0;background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--cream);font-size:.88rem;font-weight:300;outline:none;transition:border-color .2s}
+.co-field input:focus{border-bottom-color:var(--gold)}
+.co-field input::placeholder{color:var(--text-muted)}
+.pay-option{display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px solid rgba(212,165,116,.05);cursor:pointer}
+.pay-option input[type=radio]{accent-color:var(--gold);cursor:pointer}
+.pay-label{font-size:.88rem;color:var(--cream);font-weight:400}
+.pay-option.disabled .pay-label{color:var(--text-muted)}
+.soon-tag{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);border:1px solid var(--border);padding:.08rem .35rem;margin-left:.4rem}
+.btn-co-back{background:none;border:none;color:var(--text-muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-top:.9rem;display:block;transition:color .2s}
+.btn-co-back:hover{color:var(--cream)}
+.co-success{text-align:center;padding:1.5rem 0}
+.order-id-txt{font-family:var(--fd);font-style:italic;font-size:1.5rem;color:var(--gold);display:block;margin-bottom:.35rem}
+.order-eta-txt{font-size:.88rem;font-weight:300;color:var(--text-secondary);line-height:1.7;margin-bottom:1rem}
+.route-svg{width:100%;height:72px;margin:.75rem 0}
+
+/* CHATBOT */
+#chat-btn{position:fixed;bottom:2rem;left:2rem;z-index:200;width:52px;height:52px;border-radius:50%;background:var(--bg-elevated);border:1px solid var(--border);color:var(--leaf-bright);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,background .2s}
+#chat-btn:hover{border-color:var(--leaf-bright);background:var(--bg-card)}
+#chat-panel{position:fixed;bottom:5.8rem;left:2rem;z-index:300;width:340px;height:500px;background:var(--bg-card);border:1px solid var(--border);display:flex;flex-direction:column;transform:translateY(18px) scale(.96);opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.16,1,.3,1),opacity .32s;transform-origin:bottom left}
+#chat-panel.open{transform:translateY(0) scale(1);opacity:1;pointer-events:all}
+.chat-hdr{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.chat-hdr-l{display:flex;align-items:center;gap:.6rem}
+.chat-live-dot{width:7px;height:7px;border-radius:50%;background:var(--leaf-bright)}
+.chat-title{font-family:var(--fd);font-style:italic;font-size:1rem;color:var(--cream)}
+.chat-x{background:none;border:none;color:var(--text-muted);font-size:1.2rem;cursor:pointer;line-height:1;padding:.15rem;transition:color .2s}
+.chat-x:hover{color:var(--cream)}
+.chat-msgs{flex:1;overflow-y:auto;padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.65rem;scrollbar-width:thin;scrollbar-color:var(--bg-elevated) transparent}
+.cmsg{max-width:88%;padding:.6rem .85rem;font-size:.855rem;font-weight:300;line-height:1.55}
+.cmsg.bot{align-self:flex-start;background:var(--bg-elevated);color:var(--cream);border-radius:0 8px 8px 8px}
+.cmsg.user{align-self:flex-end;background:rgba(212,165,116,.14);color:var(--cream);border-radius:8px 0 8px 8px;text-align:right}
+.cmsg.typing{display:flex;gap:4px;align-items:center;padding:.75rem 1rem;background:var(--bg-elevated);align-self:flex-start;border-radius:0 8px 8px 8px}
+.tdot{width:5px;height:5px;border-radius:50%;background:var(--text-muted);animation:bounce 1.2s ease infinite}
+.tdot:nth-child(2){animation-delay:.2s}
+.tdot:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-chips-wrap{padding:0 1.25rem .65rem;display:flex;flex-wrap:wrap;gap:.35rem;flex-shrink:0}
+.chip{padding:.28rem .7rem;border:1px solid var(--border);background:transparent;color:var(--text-secondary);font-size:11.5px;cursor:pointer;transition:border-color .2s,color .2s;border-radius:2px;font-weight:400;font-family:var(--fb)}
+.chip:hover{border-color:var(--leaf-bright);color:var(--leaf-bright)}
+.chat-input-row{padding:.7rem 1.25rem;border-top:1px solid var(--border);display:flex;gap:.5rem;flex-shrink:0}
+#chat-in{flex:1;background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--cream);font-size:.855rem;font-weight:300;outline:none;padding:.2rem 0;font-family:var(--fb)}
+#chat-in::placeholder{color:var(--text-muted)}
+#chat-send{background:none;border:none;color:var(--leaf-bright);cursor:pointer;font-size:1.1rem;padding:.2rem .4rem;transition:color .2s;line-height:1}
+#chat-send:hover{color:var(--leaf-glow)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .72s cubic-bezier(.16,1,.3,1),transform .72s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* FOCUS */
+:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .nav-burger{display:block}
+  .manifesto-grid{grid-template-columns:1fr;gap:2.5rem}
+  .manifesto-img{aspect-ratio:16/9}
+  .menu-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .gal-tall{grid-row:auto}
+  .gal-tall img{aspect-ratio:16/9;height:auto}
+  .rez-grid{grid-template-columns:1fr;gap:3rem}
+  .rez-form-wrap{position:static}
+  .loc-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:2.2rem}
+  #cart-panel{width:100vw}
+  #chat-panel{width:calc(100vw - 4rem);height:70vh}
+}
+@media(max-width:480px){
+  section,#meniu,#despre,#atmosfera,#rezervari,#locatie{padding:5rem 5%}
+  .hero-addr{display:none}
+  .frow{grid-template-columns:1fr}
+  #chat-panel{width:calc(100vw - 3rem);left:1.5rem;bottom:5.2rem}
+  #chat-btn{bottom:1.5rem;left:1.5rem}
+  #cart-btn{bottom:1.5rem;right:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-name">Jungle</span>
+    <span class="nav-logo-sub">Café · Bistro</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#meniu">Meniu</a></li>
+    <li><a href="#rezervari">Rezervări</a></li>
+    <li><a href="#meniu" id="nav-delivery-link">Delivery</a></li>
+    <li><a href="#locatie">Locație</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollTo('#rezervari')">Rezervă o masă</button>
+  <button class="nav-burger" id="nav-burger" aria-label="Deschide meniu">
+    <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#meniu" class="mm-link">Meniu</a>
+  <a href="#rezervari" class="mm-link">Rezervări</a>
+  <a href="#meniu" class="mm-link">Delivery</a>
+  <a href="#locatie" class="mm-link">Locație</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- Palm frond botanical SVG -->
+  <svg class="hero-palm" viewBox="0 0 480 640" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M320 0 C290 80 265 160 240 270 C215 380 200 460 180 580" stroke="#4a7c59" stroke-width="2.5" fill="none"/>
+    <path d="M285 65 C240 38 185 32 155 54 C190 58 240 68 278 82" fill="#4a7c59"/>
+    <path d="M268 115 C220 82 162 79 134 104 C170 100 218 110 260 128" fill="#4a7c59"/>
+    <path d="M252 175 C200 138 138 138 112 165 C150 160 200 168 244 188" fill="#4a7c59"/>
+    <path d="M238 248 C182 210 118 215 95 243 C133 237 182 244 228 262" fill="#4a7c59"/>
+    <path d="M222 330 C164 296 100 305 80 335 C118 326 168 330 215 348" fill="#4a7c59"/>
+    <path d="M295 78 C340 52 385 60 400 92 C372 76 335 74 298 92" fill="#4a7c59"/>
+    <path d="M278 138 C326 108 372 118 384 154 C358 134 320 132 282 152" fill="#4a7c59"/>
+    <path d="M260 208 C308 178 354 190 362 228 C338 206 302 204 264 226" fill="#4a7c59"/>
+    <path d="M244 290 C292 262 335 278 340 316 C316 292 282 288 248 312" fill="#4a7c59"/>
+  </svg>
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-brand">
+      <span class="hero-name">Jungle</span>
+      <span class="hero-sub-name">café &amp; bistro</span>
+    </div>
+    <p class="hero-tagline">O experiență pentru simțuri, în inima Bucureștiului.</p>
+    <div class="hero-status">
+      <span class="status-dot"></span>
+      <span class="status-text">Deschis până la 22:00</span>
+    </div>
+    <div class="hero-actions">
+      <button class="btn-gold" onclick="scrollTo('#rezervari')">Rezervă o masă pentru diseară</button>
+      <button class="btn-ghost-text" onclick="scrollTo('#meniu')">Vezi meniul</button>
+    </div>
+  </div>
+  <div class="hero-addr">
+    <span>Bd. 1 Decembrie 1918 nr. 4A</span>
+    <span>Sector 3, București</span>
+    <span>0750 408 779</span>
+  </div>
+</section>
+
+<!-- DESPRE -->
+<section id="despre">
+  <div class="manifesto-grid">
+    <div class="manifesto-img-wrap reveal">
+      <!-- Monstera leaf SVG overlapping top-left of image -->
+      <svg class="manifesto-monstera" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M130 8C72 8 28 58 18 116 C8 174 38 232 88 272C98 280 108 287 118 293C108 312 88 322 78 332L100 332C114 320 124 306 128 293C132 301 130 310 130 316C130 310 128 301 132 293C136 306 146 320 160 332L182 332C172 322 152 312 142 293C152 287 162 280 172 272C222 232 252 174 242 116C232 58 188 8 130 8Z" fill="#4a7c59"/>
+        <ellipse cx="95" cy="155" rx="20" ry="28" fill="#0c1410" transform="rotate(-12,95,155)"/>
+        <ellipse cx="168" cy="155" rx="20" ry="28" fill="#0c1410" transform="rotate(12,168,155)"/>
+        <ellipse cx="130" cy="222" rx="16" ry="22" fill="#0c1410"/>
+        <path d="M130 8 C128 96 126 196 124 316" stroke="#3a6248" stroke-width="1.8" fill="none"/>
+        <path d="M126 76 C92 64 55 74 36 104" stroke="#3a6248" stroke-width="1" fill="none" opacity=".5"/>
+        <path d="M126 118 C86 104 52 118 34 150" stroke="#3a6248" stroke-width="1" fill="none" opacity=".5"/>
+        <path d="M126 76 C162 64 200 74 218 104" stroke="#3a6248" stroke-width="1" fill="none" opacity=".5"/>
+        <path d="M126 118 C168 104 202 118 220 150" stroke="#3a6248" stroke-width="1" fill="none" opacity=".5"/>
+      </svg>
+      <img class="manifesto-img" src="assets/interior-bar.png" alt="Barul Jungle Café Bistro" loading="lazy">
+    </div>
+    <div class="mani-text reveal d1">
+      <span class="section-label">Despre noi · Locul</span>
+      <h2 class="mani-heading">Un bistro de seară<br><span style="font-family:var(--fb);font-style:normal;font-weight:400;color:var(--text-secondary);font-size:.42em;letter-spacing:.02em;display:inline-block;margin-top:.6em;line-height:1.4">— pe Bd. 1 Decembrie 1918, nr. 4A.</span></h2>
+      <p class="mani-body">Pergola e acoperită cu fronde adunate frunză cu frunză. Pe tavan, un neon curbat luminează de sus mesele de marmură. Fotolii de catifea în burgund și verde închis, un frigider roșu vintage la bar — <strong>toate sunt alese, nu adunate</strong>.</p>
+      <p class="mani-body" style="margin-top:-.5rem">Bucătăria face ce trebuie: tocăm carnea zilnic, batem maionezele de la zero, gândim fiecare fel cu intenție. Vin oameni care vor să stea, nu doar să mănânce. <strong>Pentru ei am gândit locul.</strong></p>
+      <span class="mani-sig">— echipa Jungle</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENIU -->
+<section id="meniu">
+  <div class="reveal menu-intro">
+    <span class="section-label">Meniul</span>
+    <h2 style="font-family:var(--fd);font-style:italic;font-weight:600;font-size:clamp(1.9rem,3vw,2.8rem);color:var(--cream);line-height:1.1;margin-bottom:.6rem">De la brunch<br>până la închidere.</h2>
+    <p style="font-size:.92rem;font-weight:300;color:var(--text-secondary);max-width:42ch;line-height:1.7;margin-bottom:2.5rem">Toate prețurile reale, fără tertipuri. Carnea se toacă în fiecare dimineață. Cartofii sunt proaspeți, niciodată congelați.</p>
+  </div>
+  <!-- Specialități carousel -->
+  <div class="spec-row reveal d1" id="spec-carousel">
+    <div class="spec-card">
+      <img src="assets/dish-caesar.png" alt="Salată Caesar" loading="lazy">
+      <div class="spec-overlay"><span>Salată Caesar</span></div>
+    </div>
+    <div class="spec-card">
+      <img src="assets/dish-greaca.png" alt="Salată Grecească" loading="lazy">
+      <div class="spec-overlay"><span>Salată Grecească</span></div>
+    </div>
+    <div class="spec-card">
+      <img src="assets/dish-cartofi-trufe.png" alt="Cartofi cu trufe" loading="lazy">
+      <div class="spec-overlay"><span>Cartofi cu trufe</span></div>
+    </div>
+    <div class="spec-card">
+      <img src="assets/dish-cartofi-parmezan.png" alt="Cartofi cu parmezan" loading="lazy">
+      <div class="spec-overlay"><span>Cartofi cu parmezan</span></div>
+    </div>
+  </div>
+  <!-- Tabs -->
+  <div class="menu-tabs reveal d2" id="menu-tabs"></div>
+  <!-- Items -->
+  <div class="menu-grid reveal d3" id="menu-grid"></div>
+</section>
+
+<!-- GALERIE -->
+<section id="atmosfera">
+  <div class="gal-header reveal">
+    <span class="section-label">Interiorul</span>
+    <h2 style="font-family:var(--fd);font-style:italic;font-weight:600;font-size:clamp(1.9rem,3vw,2.8rem);color:var(--cream);line-height:1.1">Așa arată seara<br>la noi.</h2>
+  </div>
+  <div class="gal-grid">
+    <div class="gal-tall reveal">
+      <img src="assets/interior-pergola.png" alt="Terasa Jungle cu pergolă și lumini" loading="lazy">
+      <p class="gal-caption"><span class="gal-num">N° 01</span>Pergola, după ora 20:00.</p>
+    </div>
+    <div class="gal-sq reveal d1">
+      <img src="assets/interior-wide.png" alt="Sala principală Jungle Bistro" loading="lazy">
+      <p class="gal-caption"><span class="gal-num">N° 02</span>Sala, vedere spre bar.</p>
+    </div>
+    <div class="gal-sq reveal d2">
+      <img src="assets/interior-bar.png" alt="Barul cu frigider vintage și incrustație de marmură" loading="lazy">
+      <p class="gal-caption"><span class="gal-num">N° 03</span>Barul, frigiderul roșu, marmura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REZERVARI -->
+<section id="rezervari">
+  <div class="rez-grid">
+    <div class="rez-form-wrap reveal">
+      <h2 class="form-heading">Rezervă<br>o masă</h2>
+      <!-- Form -->
+      <form id="rez-form" novalidate>
+        <div class="fgroup">
+          <label for="rez-nume">Nume complet</label>
+          <input type="text" id="rez-nume" placeholder="Prenume Nume" autocomplete="name">
+          <span class="ferr" id="err-nume"></span>
+        </div>
+        <div class="frow">
+          <div class="fgroup">
+            <label for="rez-tel">Telefon</label>
+            <input type="tel" id="rez-tel" placeholder="07XX XXX XXX" autocomplete="tel">
+            <span class="ferr" id="err-tel"></span>
+          </div>
+          <div class="fgroup">
+            <label for="rez-pers">Număr persoane</label>
+            <input type="number" id="rez-pers" min="1" max="12" placeholder="2">
+            <span class="ferr" id="err-pers"></span>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fgroup">
+            <label for="rez-data">Data</label>
+            <input type="date" id="rez-data">
+            <span class="ferr" id="err-data"></span>
+          </div>
+          <div class="fgroup">
+            <label for="rez-ora">Ora</label>
+            <select id="rez-ora">
+              <option value="">Alege ora</option>
+            </select>
+            <span class="ferr" id="err-ora"></span>
+          </div>
+        </div>
+        <div class="fgroup">
+          <label for="rez-mentiuni">Solicitări speciale <span style="font-weight:300;letter-spacing:0;text-transform:none;font-size:11px;color:var(--text-muted)">(opțional)</span></label>
+          <textarea id="rez-mentiuni" placeholder="Loc la fereastră, masă specială, alergii..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit-rez">Confirmă rezervarea</button>
+      </form>
+      <!-- Success -->
+      <div class="rez-success" id="rez-success">
+        <h3 class="rez-success-h">Te așteptăm!</h3>
+        <p class="rez-success-p" id="rez-success-msg"></p>
+        <button class="btn-rez-reset" id="rez-reset">Rezervă altă masă</button>
+      </div>
+    </div>
+    <!-- Info card -->
+    <div class="info-card reveal d1">
+      <p class="info-card-h">Program &amp; contact</p>
+      <table class="hours-t">
+        <tr><td>Luni–Joi</td><td>10:00–22:00</td></tr>
+        <tr><td>Vineri–Sâmbătă</td><td>10:00–23:00</td></tr>
+        <tr><td>Duminică</td><td>11:00–22:00</td></tr>
+      </table>
+      <span class="info-line"><strong>0750 408 779</strong></span>
+      <span class="info-line">Bd. 1 Decembrie 1918 nr. 4A</span>
+      <span class="info-line">Sector 3, București</span>
+      <p class="info-terasa">Te așteptăm pe terasă.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIE -->
+<section id="locatie">
+  <div class="reveal">
+    <span class="section-label">Locație</span>
+    <h2 style="font-family:var(--fd);font-style:italic;font-weight:600;font-size:clamp(1.9rem,3vw,2.8rem);color:var(--cream);line-height:1.1;margin-bottom:1rem">Cum ajungi la noi.</h2>
+  </div>
+  <div class="loc-grid">
+    <div class="map-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps?q=Bd.+1+Decembrie+1918+nr.+4A,+Bucure%C8%99ti&output=embed"
+        title="Locație Jungle Café Bistro"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="reveal d1">
+      <p class="loc-addr">Bd. 1 Decembrie 1918<br>nr. 4A, Sector 3<br>București</p>
+      <p class="loc-dir">La 3 minute de stația de metrou <strong style="color:var(--cream);font-weight:500">Nicolae Teclu</strong> (linia M2) și la 5 minute de stația <strong style="color:var(--cream);font-weight:500">1 Decembrie 1918</strong>. Dacă vii cu mașina dinspre Titan, intri direct de pe bulevard. Parcare disponibilă pe bulevard și pe străzile laterale.</p>
+      <a href="https://www.google.com/maps?q=Bd.+1+Decembrie+1918+nr.+4A,+Bucure%C8%99ti" target="_blank" rel="noopener" class="btn-maps">Deschide în Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="reveal">
+      <span class="foot-brand-name">Jungle</span>
+      <span class="foot-tagline">Bistro de seară · Sector 3</span>
+      <p style="font-size:.88rem;font-weight:300;color:var(--text-secondary);line-height:1.75;max-width:26ch">O experiență pentru simțuri,<br>în inima Bucureștiului.</p>
+      <span class="foot-copy">© 2026 Jungle Café Bistro</span>
+    </div>
+    <div class="reveal d1">
+      <span class="foot-col-label">Program</span>
+      <ul class="hours-list">
+        <li><span>Luni–Joi</span><span>10:00–22:00</span></li>
+        <li><span>Vineri</span><span>10:00–23:00</span></li>
+        <li><span>Sâmbătă</span><span>10:00–23:00</span></li>
+        <li><span>Duminică</span><span>11:00–22:00</span></li>
+      </ul>
+    </div>
+    <div class="reveal d2">
+      <span class="foot-col-label">Contact</span>
+      <div class="foot-contact">
+        <span>0750 408 779</span>
+        <span>Bd. 1 Decembrie 1918 nr. 4A</span>
+        <span>Sector 3, 032451</span>
+        <span>București</span>
+      </div>
+      <div class="foot-social">
+        <a href="#" rel="noopener">Instagram</a>
+        <a href="#" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span class="foot-meta">Demo realizat cu grijă pentru Jungle Café · pitch deck v1</span>
+  </div>
+</footer>
+
+<!-- CART BUTTON -->
+<button id="cart-btn" aria-label="Coș de cumpărături">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+  <span class="cart-badge" id="cart-badge">0</span>
+</button>
+
+<!-- CART BACKDROP -->
+<div class="cart-backdrop" id="cart-backdrop"></div>
+
+<!-- CART PANEL -->
+<div id="cart-panel" role="dialog" aria-label="Coș de cumpărături">
+  <div class="cpanel-hdr">
+    <span class="cpanel-title">Comanda ta</span>
+    <button class="cpanel-close" id="cart-close" aria-label="Închide coșul">×</button>
+  </div>
+  <div class="cpanel-body" id="cpanel-body">
+    <!-- injected by JS -->
+  </div>
+  <div class="cpanel-foot" id="cpanel-foot">
+    <!-- injected by JS -->
+  </div>
+</div>
+
+<!-- CHATBOT BUTTON -->
+<button id="chat-btn" aria-label="Vorbește cu asistentul nostru">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 22 C5 17 2 11 4 5 C8 3 14 3 18 6 C21 11 19 17 12 22 Z" fill="currentColor" fill-opacity=".15"/>
+    <path d="M12 22 L11 5" stroke-width="1.1"/>
+    <path d="M11 8 L7 6.5"/>
+    <path d="M11 11 L6 10"/>
+    <path d="M11 14 L7 14.5"/>
+    <path d="M11 17 L8 18"/>
+    <path d="M11 8 L15 6.5"/>
+    <path d="M11 11 L17 10"/>
+    <path d="M11 14 L16 14.5"/>
+    <path d="M11 17 L14 18"/>
+  </svg>
+</button>
+
+<!-- CHATBOT PANEL -->
+<div id="chat-panel" role="dialog" aria-label="Asistent Jungle">
+  <div class="chat-hdr">
+    <div class="chat-hdr-l">
+      <span class="chat-live-dot"></span>
+      <span class="chat-title">Întreabă-ne orice</span>
+    </div>
+    <button class="chat-x" id="chat-close" aria-label="Închide chat">×</button>
+  </div>
+  <div class="chat-msgs" id="chat-msgs"></div>
+  <div class="chat-chips-wrap" id="chat-chips">
+    <button class="chip">Aveți opțiuni vegane?</button>
+    <button class="chip">Care e specialitatea casei?</button>
+    <button class="chip">Vreau să rezerv o masă</button>
+    <button class="chip">Ce program aveți azi?</button>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-in" placeholder="Scrie un mesaj..." autocomplete="off">
+    <button id="chat-send" aria-label="Trimite">&#10148;</button>
+  </div>
+</div>
+
+<script>
+/* ── DATA ─────────────────────────────────────────── */
+const CATS=[
+  {key:'brunch',label:'Brunch'},
+  {key:'starters',label:'Starters'},
+  {key:'sandwich',label:'Sandwich & Wraps'},
+  {key:'burgers',label:'Burgers'},
+  {key:'wings',label:'Wings'},
+  {key:'paste',label:'Paste & Fructe de mare'},
+  {key:'principale',label:'Feluri principale'},
+  {key:'salate',label:'Salate'},
+  {key:'garnituri',label:'Garnituri'},
+  {key:'ziua',label:'Meniul zilei'}
+];
+
+const MENU={
+  brunch:[
+    {n:'Ouă Benedict',d:'Chiflă, 2 ouă poșate, bacon, roșii cherry, mix salată, dressing, sos olandez',w:'300g',p:41},
+    {n:'Omletă cu șuncă și cașcaval',d:'Pâine prăjită, 3 ouă, șuncă, cașcaval, mix salată, dressing, roșii cherry',w:'300g',p:35},
+    {n:'Scrambled Eggs',d:'Pâine prăjită, 4 ouă, unt, mix salată, dressing, roșii cherry',w:'250g',p:27},
+    {n:'Omleta Gurmandului',d:'Pâine prăjită, 3 ouă, bacon, ceapă, ardei gras, telemea, roșii, mix salată, dressing, roșii cherry',w:'350g',p:38},
+    {n:'Omletă cu Gorgonzola și Trufe',d:'Pâine prăjită, 3 ouă, gorgonzola, parmezan, mix salată, dressing, roșii cherry, măsline, usturoi, pastă de trufe',w:'350g',p:40},
+    {n:'Cartofi prăjiți cu ouă ochi și telemea',d:'Cartofi prăjiți (proaspeți), 2 ouă ochi, telemea',w:'300g',p:30},
+    {n:'Brunch Burger',d:'Chiflă, carne de vită tocată (proaspătă), cheddar, bacon, ou ochi, salată coleslaw, ceapă la grătar, ardei copți, sos BBQ, cartofi prăjiți (proaspeți)',w:'500g',p:49}
+  ],
+  starters:[
+    {n:'Salată de vinete',d:'Pâine prăjită, vinete coapte, ceapă roșie, roșii, ulei, condimente',w:'200g',p:18},
+    {n:'Bruschete cu roșii',d:'Toast (4 felii), roșii, pătrunjel, usturoi, ulei de măsline, oregano',w:'200g',p:19},
+    {n:'Fasole bătută',d:'Pâine prăjită, fasole, usturoi, ceapă sotată, ulei',w:'200g',p:18},
+    {n:'Humus clasic',d:'Lipie, năut, pastă de susan, lămâie, usturoi, ulei de măsline',w:'200g',p:21}
+  ],
+  sandwich:[
+    {n:'Club Sandwich',d:'Toast (3 felii), piept de pui, bacon, cheddar, parmezan, ou ochi, salată, roșii, castraveți, maioneză, cartofi prăjiți (proaspeți)',w:'500g',p:46},
+    {n:'Șnițel pui',d:'Focaccia, șnițel din piept pui, mozzarella, cheddar, parmezan, sos cheddar, sos roșii, mix salată, dressing',w:'350g',p:34},
+    {n:'Jungle Beef Sandwich',d:'Ciabatta, carne de vită tocată (proaspătă), mozzarella, roșii, ceapă roșie, jalapeños, pătrunjel, sos roșii',w:'350g',p:36},
+    {n:'Wrap cu pui',d:'Tortilla, carne de pui tocată (proaspătă), omletă din 2 ouă, mozzarella, cheddar, mix salată, dressing, roșii cherry',w:'350g',p:36},
+    {n:'Wrap cu vită',d:'Tortilla, carne de vită tocată (proaspătă), omletă din 2 ouă, mozzarella, cheddar, mix salată, dressing, roșii cherry',w:'350g',p:44},
+    {n:'Cheese Wrap Crocant',d:'Tortilla, pui crocant, mozzarella, ardei roșii, cașcavale, ceapă crispy, pătrunjel, roșii, sos cheddar, cartofi prăjiți',w:'350g',p:39},
+    {n:'Quesadilla cu pui',d:'Lipie, carne de pui tocată, cheddar, ceapă roșie, roșii, salată iceberg, porumb dulce, pătrunjel, condimente, cartofi prăjiți',w:'350g',p:39},
+    {n:'Quesadilla cu vită',d:'Lipie, carne de vită tocată (proaspătă), cheddar, ceapă roșie, salată iceberg, porumb dulce, pătrunjel, condimente, cartofi prăjiți',w:'350g',p:44}
+  ],
+  burgers:[
+    {n:'Jungle Spicy Cheese',d:'Chiflă, carne de vită tocată (proaspătă), jalapeños, ceapă caramelizată, brânză cu mucegai, parmezan, sos cheddar, sweet chili, cartofi prăjiți',w:'400g',p:41},
+    {n:'Burger Mix (Pui & Vită)',d:'Chiflă, carne tocată de pui și vită (proaspătă), mozzarella, cheddar, ardei copți, roșii uscate, salată, cartofi prăjiți',w:'400g',p:35},
+    {n:'Cheeseburger Clasic',d:'Chiflă, carne de vită tocată (proaspătă), cheddar, ceapă roșie, castraveți murați, salată, ketchup, maioneză, cartofi prăjiți',w:'400g',p:27},
+    {n:'Double Cheeseburger',d:'Chiflă, 2× carne de vită tocată (proaspătă), ou ochi, cheddar, bacon, ceapă crispy, castraveți murați, salată, cartofi prăjiți',w:'500g',p:38},
+    {n:'Smash Burger',d:'Chiflă, carne de vită tocată (proaspătă), secret smoked sauce, salată iceberg, ceapă murată, castraveți verzi, roșii, cheddar, sos BBQ, cartofi prăjiți',w:'400g',p:40},
+    {n:'Cheeseburger Pui',d:'Chiflă, carne tocată de pui (proaspătă), cheddar, castraveți verzi, roșii, ceapă iceberg, ketchup, maioneză, cartofi prăjiți',w:'400g',p:30},
+    {n:'Cheeseburger Pui Crispy',d:'Chiflă, pui crocant, maioneză, salată iceberg, ceapă, castraveți murați, roșii, cheddar, ketchup, cartofi prăjiți',w:'400g',p:35},
+    {n:'Caprese Burger',d:'Chiflă, mozzarella pane, sos de iaurt cu lime, sos de soja, mix salată, roșii cherry, roșii uscate, cartofi prăjiți',w:'400g',p:27}
+  ],
+  wings:[
+    {n:'Jungle Creamy Truffles',d:'Aripioare de pui (10 jumătăți), pastă de trufe, parmezan, ceapă crispy, gorgonzola, sos cheddar, cartofi prăjiți',w:'400g',p:49},
+    {n:'BBQ',d:'Aripioare de pui (10 jumătăți), sos BBQ, susan, cartofi prăjiți',w:'300g',p:38},
+    {n:'Carlifornia',d:'Aripioare de pui (10 jumătăți), miere, pătrunjel uscat, mărar, cimbru, oregano, sos picant, ceapă verde, ardei iute, sos de iaurt, cartofi prăjiți',w:'350g',p:40},
+    {n:'Dulce-Picant',d:'Aripioare de pui (10 jumătăți), sos dulce-picant, bacon, ceapă crispy, usturoi, jalapeños, cartofi prăjiți',w:'400g',p:39},
+    {n:'Aripioare Prăjite',d:'Aripioare de pui (12 jumătăți), mujdei, cartofi prăjiți',w:'350g',p:38},
+    {n:'Văduva Neagră',d:'Aripioare de pui (10 jumătăți), sos bechamel, sos picant, fulgi chili, boia iute, ardei iute, cartofi prăjiți',w:'400g',p:40},
+    {n:'Crocante (Crispy)',d:'Aripioare de pui (10 jumătăți), sos bechamel, panko, maioneză, cartofi prăjiți',w:'400g',p:39}
+  ],
+  paste:[
+    {n:'Creveți Pane',d:'Creveți pane, cartofi prăjiți (proaspeți), sos de usturoi',w:'350g',p:47},
+    {n:'Calamari Pane',d:'Calamari pane, cartofi prăjiți (proaspeți), sos de usturoi',w:'350g',p:39},
+    {n:'Creveți în sos de vin cu piure și trufe',d:'Creveți, sos de vin, piure de cartofi cu trufe',w:'350g',p:52},
+    {n:'Paste Carbonara',d:'Paste, bacon, gălbenuș de ou, parmezan, condimente',w:'300g',p:38},
+    {n:'Paste cu Creveți',d:'Spaghetti, creveți, vin, usturoi, pătrunjel, condimente',w:'300g',p:44}
+  ],
+  principale:[
+    {n:'Pastramă de berbecuț',d:'Pastramă berbecuț, mămăligă, mujdei, murături',w:'400g',p:55},
+    {n:'Pulpă de rață',d:'Pulpă de rață glăsată, garnitură de cartofi',w:'400g',p:62},
+    {n:'Jungle Beef Pie',d:'Plăcintă englezească, carne de vită, foietaj, mozzarella, condimente, sos cheddar',w:'300g',p:46},
+    {n:'Coaste la cuptor',d:'Coaste porc la cuptor, cartofi prăjiți (proaspeți)',w:'400g',p:62},
+    {n:'Șnițel de pui',d:'Șnițel pui, sos bechamel, condimente, cartofi prăjiți',w:'400g',p:39},
+    {n:'Pui Pop',d:'Carne de pui, panko, condimente, sos bechamel, sos cheddar, cartofi prăjiți',w:'350g',p:38},
+    {n:'Pui Shanghai',d:'Carne pui, sos shanghai, cartofi prăjiți',w:'350g',p:39},
+    {n:'Pulpă pui',d:'Pulpă pui, condimente, salată de varză, cartofi prăjiți',w:'400g',p:39},
+    {n:'Tigaie picantă pui',d:'Carne pui, legume proaspete, sos de roșii, condimente, cartofi prăjiți',w:'400g',p:38},
+    {n:'Fileuri pui',d:'Fileuri pui, condimente, salată de varză, cartofi prăjiți',w:'400g',p:38},
+    {n:'Piept de pui cu gorgonzola și piure cu trufe',d:'Piept pui, gorgonzola, ceapă roșie, condimente, piure de cartofi cu trufe',w:'350g',p:57},
+    {n:'Piept de pui cu ciuperci',d:'Piept pui, sos special pentru găteți, ciuperci, orez',w:'400g',p:48},
+    {n:'Frigărui de pește',d:'Frigărui pește, ceapă roșie, condimente, cartofi prăjiți',w:'400g',p:40},
+    {n:'Șnițel de porc',d:'Șnițel porc, sos bechamel, sos cheddar, cartofi prăjiți',w:'400g',p:42},
+    {n:'Ceafă de porc',d:'Ceafă porc grătar, salată de varză, cartofi prăjiți',w:'400g',p:41},
+    {n:'Tomahawk de porc',d:'Tomahawk porc, varză sote, sote de ciuperci',w:'500g',p:67},
+    {n:'Tigaie picantă porc',d:'Carne porc, legume proaspete, sos de roșii, condimente, cartofi prăjiți',w:'400g',p:40},
+    {n:'Poiana porcului',d:'Costiță, ceafă, ardei kapia, ceapă roșie, condimente, salată de varză, cartofi prăjiți',w:'400g',p:45},
+    {n:'Frigărui de porc',d:'Costiță, porc, ardei kapia, ceapă roșie, condimente, salată de varză, cartofi prăjiți',w:'350g',p:42}
+  ],
+  salate:[
+    {n:'Salată Grecească',d:'Toast prăjit, roșii, castraveți, ardei gras, ceapă, măsline, telemea, brânză, oregano, ulei de măsline',w:'400g',p:32,img:'assets/dish-greaca.png'},
+    {n:'Salată Caesar',d:'Crutoane, salată iceberg, piept pui la grătar, scallop, parmezan, sos Caesar (maioneză/lămâie, capere, parmezan, anșoa)',w:'350g',p:35,img:'assets/dish-caesar.png'},
+    {n:'Salată cu Ton',d:'Ton la conservă, salată iceberg, ceapă roșie, roșii, castraveți, măsline, porumb, lămâie, crutoane',w:'400g',p:36},
+    {n:'Salată cu Pui Crocant',d:'Piept de pui, mix salată, dressing, castraveți, ceapă verde, ardei gras, roșii cherry, telemea, lămâie',w:'400g',p:37},
+    {n:'Salată Coleslaw',d:'Varză albă, varză roșie, pătrunjel, maioneză, suc de lămâie, condimente',w:'200g',p:22},
+    {n:'Salată de vară',d:'Salată verde, roșii, castraveți verzi, ardei, ceapă, condimente',w:'200g',p:25},
+    {n:'Salată cu roșii și telemea',d:'Roșii, telemea, condimente',w:'200g',p:20}
+  ],
+  garnituri:[
+    {n:'Cartofi prăjiți simpli',d:'Cartofi prăjiți (proaspeți), ulei, sare',w:'150g',p:14,img:'assets/dish-cartofi-simpli.png'},
+    {n:'Cartofi cu usturoi și parmezan',d:'Cartofi prăjiți (proaspeți), usturoi, pătrunjel, parmezan, condimente',w:'200g',p:17,img:'assets/dish-cartofi-parmezan.png'},
+    {n:'Cartofi cu sos de brânză și trufe',d:'Cartofi prăjiți (proaspeți), sos truffle cheese, parmezan, condimente',w:'200g',p:19,img:'assets/dish-cartofi-trufe.png'},
+    {n:'Cartofi gratinați cu mozzarella',d:'Cartofi prăjiți (proaspeți), mozzarella, brânză, condimente',w:'200g',p:21},
+    {n:'Cartofi picanți',d:'Cartofi prăjiți (proaspeți), sweet chili, sriracha, jalapeños, fulgi de chili, iaurt cu lime, condimente',w:'200g',p:16,img:'assets/dish-cartofi-picanti.png'}
+  ],
+  ziua:[
+    {n:'Preparatul zilei',d:'Fel principal cu garnitură — întreabă ospătarul',w:'',p:50},
+    {n:'Meniul zilei',d:'Ciorbă + Fel principal — întreabă ospătarul',w:'',p:34},
+    {n:'Desertul zilei',d:'Întreabă ospătarul',w:'',p:25}
+  ]
+};
+
+/* ── CART STATE ───────────────────────────────────── */
+let cart=[];
+let cartOpen=false;
+let activeTab=CATS[0].key;
+let coStep=0; // 0=cart items, 1=delivery form, 2=payment, 3=success
+
+/* ── NAV ─────────────────────────────────────────── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>40)},{passive:true});
+
+document.getElementById('nav-burger').addEventListener('click',()=>{
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+
+document.querySelectorAll('.mm-link').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('mobile-menu').classList.remove('open'));
+});
+
+function scrollTo(sel){
+  const el=document.querySelector(sel);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+
+/* ── SMOOTH SCROLL ───────────────────────────────── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+/* ── SCROLL REVEAL ───────────────────────────────── */
+const revIO=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revIO.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revIO.observe(el));
+
+/* ── RESERVATION FORM ────────────────────────────── */
+(()=>{
+  const dataEl=document.getElementById('rez-data');
+  const oraEl=document.getElementById('rez-ora');
+  const today=new Date().toISOString().split('T')[0];
+  dataEl.min=today;
+
+  for(let h=11;h<=21;h++){
+    for(let m=0;m<60;m+=30){
+      if(h===21&&m===30)break;
+      const opt=document.createElement('option');
+      const hh=String(h).padStart(2,'0');
+      const mm=String(m).padStart(2,'0');
+      opt.value=`${hh}:${mm}`;
+      opt.textContent=`${hh}:${mm}`;
+      oraEl.appendChild(opt);
+    }
+  }
+
+  const phoneRe=/^(\+40|07|02|03)\d{7,9}$/;
+
+  function setErr(id,msg){document.getElementById(id).textContent=msg;}
+  function clearErrs(){['err-nume','err-tel','err-pers','err-data','err-ora'].forEach(id=>setErr(id,''));}
+
+  document.getElementById('rez-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    clearErrs();
+    const nume=document.getElementById('rez-nume').value.trim();
+    const tel=document.getElementById('rez-tel').value.trim().replace(/\s/g,'');
+    const pers=parseInt(document.getElementById('rez-pers').value,10);
+    const data=document.getElementById('rez-data').value;
+    const ora=oraEl.value;
+    const mentiuni=document.getElementById('rez-mentiuni').value.trim();
+    let ok=true;
+
+    if(!nume){setErr('err-nume','Introdu numele tău complet.');ok=false;}
+    if(!phoneRe.test(tel)){setErr('err-tel','Număr invalid. Format acceptat: 07xx sau 02xx sau +40xxx.');ok=false;}
+    if(!pers||pers<1||pers>12){setErr('err-pers','Număr de persoane între 1 și 12.');ok=false;}
+    if(!data||data<today){setErr('err-data','Alege o dată validă.');ok=false;}
+    if(!ora){setErr('err-ora','Alege un interval orar.');ok=false;}
+    if(!ok)return;
+
+    const dataFmt=new Date(data+'T12:00').toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long'});
+    document.getElementById('rez-success-msg').innerHTML=
+      `Mulțumim, <strong>${nome(nume)}</strong>. Te așteptăm <strong>${dataFmt}</strong> la ora <strong>${ora}</strong> — ${pers} ${pers===1?'persoană':'persoane'}.<br>Am trimis confirmarea pe SMS la ${tel}.${mentiuni?'<br><em style="font-size:.88rem;color:var(--text-muted)">Notă: '+mentiuni+'</em>':''}`;
+
+    document.getElementById('rez-form').style.display='none';
+    const s=document.getElementById('rez-success');
+    s.style.display='block';
+  });
+
+  document.getElementById('rez-reset').addEventListener('click',()=>{
+    document.getElementById('rez-form').reset();
+    document.getElementById('rez-form').style.display='block';
+    document.getElementById('rez-success').style.display='none';
+    clearErrs();
+  });
+
+  function nome(n){return n.split(' ')[0];}
+})();
+
+/* ── MENU RENDER ─────────────────────────────────── */
+(()=>{
+  const tabsEl=document.getElementById('menu-tabs');
+  const gridEl=document.getElementById('menu-grid');
+
+  CATS.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='menu-tab'+(c.key===activeTab?' active':'');
+    btn.textContent=c.label;
+    btn.dataset.key=c.key;
+    btn.addEventListener('click',()=>{
+      activeTab=c.key;
+      tabsEl.querySelectorAll('.menu-tab').forEach(b=>b.classList.toggle('active',b.dataset.key===c.key));
+      renderItems();
+    });
+    tabsEl.appendChild(btn);
+  });
+
+  function renderItems(){
+    gridEl.innerHTML='';
+    gridEl.style.animation='none';
+    requestAnimationFrame(()=>{gridEl.style.animation='';});
+    const items=MENU[activeTab]||[];
+    items.forEach(item=>{
+      const div=document.createElement('div');
+      div.className='menu-item';
+      div.innerHTML=`${item.img?`<img class="menu-thumb" src="${item.img}" alt="${item.n}" loading="lazy">`:''}
+        <div class="menu-info">
+          <div class="menu-row">
+            <span class="menu-name">${item.n}</span>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">${item.p} Lei</span>
+          </div>
+          <p class="menu-desc">${item.d}</p>
+          ${item.w?`<span class="menu-weight">${item.w}</span>`:''}
+          <button class="btn-add" data-name="${item.n}" data-price="${item.p}" data-img="${item.img||''}">+ Adaugă</button>
+        </div>`;
+      gridEl.appendChild(div);
+    });
+
+    gridEl.querySelectorAll('.btn-add').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        addToCart(btn.dataset.name,parseFloat(btn.dataset.price),btn.dataset.img);
+      });
+    });
+  }
+
+  renderItems();
+})();
+
+/* ── CART ────────────────────────────────────────── */
+function addToCart(name,price,img){
+  const ex=cart.find(c=>c.name===name);
+  if(ex){ex.qty++;}else{cart.push({name,price,img,qty:1});}
+  updateCartUI();
+  if(!cartOpen)openCart();
+}
+
+function updateCartUI(){
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const count=cart.reduce((s,c)=>s+c.qty,0);
+  const btn=document.getElementById('cart-btn');
+  const badge=document.getElementById('cart-badge');
+  btn.classList.toggle('show',count>0);
+  badge.textContent=count;
+  renderCartPanel();
+}
+
+function openCart(){
+  cartOpen=true;
+  document.getElementById('cart-panel').classList.add('open');
+  document.getElementById('cart-backdrop').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeCart(){
+  cartOpen=false;
+  document.getElementById('cart-panel').classList.remove('open');
+  document.getElementById('cart-backdrop').classList.remove('open');
+  document.body.style.overflow='';
+  coStep=0;
+}
+
+document.getElementById('cart-btn').addEventListener('click',openCart);
+document.getElementById('cart-close').addEventListener('click',closeCart);
+document.getElementById('cart-backdrop').addEventListener('click',closeCart);
+
+function renderCartPanel(){
+  const body=document.getElementById('cpanel-body');
+  const foot=document.getElementById('cpanel-foot');
+
+  if(coStep===3){return;} // success state handles itself
+
+  if(cart.length===0&&coStep===0){
+    body.innerHTML=`<div class="cart-empty-wrap">
+      <p class="cart-empty-msg">Coșul tău e gol.<br>Începe cu o <em>Salată Caesar?</em></p>
+      <button class="btn-goto-salate" id="btn-gs">Explorează meniul</button>
+    </div>`;
+    foot.innerHTML='';
+    document.getElementById('btn-gs').addEventListener('click',()=>{
+      closeCart();
+      document.getElementById('meniu').scrollIntoView({behavior:'smooth'});
+      document.querySelector('.menu-tab[data-key="salate"]')&&document.querySelector('.menu-tab[data-key="salate"]').click();
+    });
+    return;
+  }
+
+  if(coStep===0){
+    // Items view
+    let html='<div class="cart-items-wrap">';
+    cart.forEach((item,i)=>{
+      html+=`<div class="cart-line">
+        <img class="cart-line-img" src="${item.img||''}" alt="${item.name}" onerror="this.style.display='none'">
+        <div class="cart-line-info">
+          <div class="cart-line-name">${item.name}</div>
+          <div class="cart-line-pp">${item.price} Lei / buc.</div>
+        </div>
+        <div class="cart-line-right">
+          <div class="stepper">
+            <button class="stepper-btn" data-i="${i}" data-d="-1">−</button>
+            <span class="stepper-qty">${item.qty}</span>
+            <button class="stepper-btn" data-i="${i}" data-d="1">+</button>
+          </div>
+          <span class="cart-line-total">${(item.price*item.qty)} Lei</span>
+          <button class="cart-rm" data-i="${i}" aria-label="Șterge">×</button>
+        </div>
+      </div>`;
+    });
+    html+='</div>';
+    body.innerHTML=html;
+
+    body.querySelectorAll('.stepper-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const i=parseInt(btn.dataset.i);
+        cart[i].qty+=parseInt(btn.dataset.d);
+        if(cart[i].qty<=0)cart.splice(i,1);
+        updateCartUI();
+      });
+    });
+    body.querySelectorAll('.cart-rm').forEach(btn=>{
+      btn.addEventListener('click',()=>{cart.splice(parseInt(btn.dataset.i),1);updateCartUI();});
+    });
+
+    const sub=cart.reduce((s,c)=>s+c.price*c.qty,0);
+    const deliv=sub>0&&sub<100?15:0;
+    const total=sub+deliv;
+    foot.innerHTML=`<div class="ctotals">
+      <div class="ctotal-row"><span>Subtotal</span><span>${sub} Lei</span></div>
+      <div class="ctotal-row"><span>Livrare</span><span>${deliv===0?'Gratuită':deliv+' Lei'}</span></div>
+      ${deliv>0?`<div class="ctotal-row" style="font-size:11px;color:var(--text-muted)"><span>Comenzile peste 100 Lei — livrare gratuită</span></div>`:''}
+      <div class="ctotal-row grand"><span>Total</span><span>${total} Lei</span></div>
+    </div>
+    <button class="btn-checkout" id="btn-co">Comandă acum — livrăm în 35 min</button>`;
+    document.getElementById('btn-co').addEventListener('click',()=>{coStep=1;renderCartPanel();});
+
+  } else if(coStep===1){
+    body.innerHTML=`<span class="co-label">Pasul 1 din 2 — Adresa de livrare</span>
+      <form id="co-form1" novalidate>
+        <div class="co-field"><label>Nume complet</label><input id="co-nume" placeholder="Prenume Nume" required></div>
+        <div class="co-field"><label>Telefon</label><input id="co-tel" placeholder="07XX XXX XXX" required></div>
+        <div class="co-field"><label>Adresă (stradă, număr)</label><input id="co-adr" placeholder="Bd. Exemplu nr. 10" required></div>
+        <div class="co-field"><label>Etaj / Apartament</label><input id="co-etaj" placeholder="Etaj 3, Ap. 12"></div>
+        <div class="co-field"><label>Mențiuni</label><input id="co-ment" placeholder="Interfon, cod intrare..."></div>
+        <span class="ferr" id="co-err" style="color:var(--burgundy);font-size:11.5px;margin-bottom:.5rem;display:block"></span>
+        <button type="submit" class="btn-checkout" style="margin-top:.5rem">Continuă la plată</button>
+        <button type="button" class="btn-co-back" id="co-back1">← Înapoi la coș</button>
+      </form>`;
+    foot.innerHTML='';
+    document.getElementById('co-back1').addEventListener('click',()=>{coStep=0;renderCartPanel();});
+    document.getElementById('co-form1').addEventListener('submit',e=>{
+      e.preventDefault();
+      const phoneRe=/^(\+40|07|02|03)\d{7,9}$/;
+      const n=document.getElementById('co-nume').value.trim();
+      const t=document.getElementById('co-tel').value.trim().replace(/\s/g,'');
+      const a=document.getElementById('co-adr').value.trim();
+      const err=document.getElementById('co-err');
+      if(!n||!t||!a){err.textContent='Completează câmpurile obligatorii.';return;}
+      if(!phoneRe.test(t)){err.textContent='Număr de telefon invalid.';return;}
+      coStep=2;renderCartPanel();
+    });
+
+  } else if(coStep===2){
+    body.innerHTML=`<span class="co-label">Pasul 2 din 2 — Metodă de plată</span>
+      <div class="checkout-payment">
+        <label class="pay-option"><input type="radio" name="pay" value="cash" checked><span class="pay-label">Cash la livrare</span></label>
+        <label class="pay-option"><input type="radio" name="pay" value="card"><span class="pay-label">Card la livrare</span></label>
+        <label class="pay-option disabled"><input type="radio" name="pay" disabled><span class="pay-label">Online <span class="soon-tag">în curând</span></span></label>
+      </div>
+      <span class="ferr" id="co-err2" style="color:var(--burgundy);font-size:11.5px;margin-bottom:.5rem;display:block"></span>
+      <button class="btn-checkout" id="btn-place">Plasează comanda</button>
+      <button type="button" class="btn-co-back" id="co-back2">← Înapoi</button>`;
+    foot.innerHTML='';
+    document.getElementById('co-back2').addEventListener('click',()=>{coStep=1;renderCartPanel();});
+    document.getElementById('btn-place').addEventListener('click',()=>{
+      coStep=3;
+      const oid='JC-'+Math.random().toString(36).slice(-5).toUpperCase();
+      let secs=35*60;
+      body.innerHTML=`<div class="co-success">
+        <span class="order-id-txt">${oid}</span>
+        <p class="order-eta-txt">Comanda ta a fost înregistrată.<br>Livrare estimată: <strong id="eta-timer" style="color:var(--cream)">35:00</strong></p>
+        <svg class="route-svg" viewBox="0 0 280 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="28" cy="36" r="8" fill="var(--leaf)" opacity=".8"/>
+          <circle cx="28" cy="36" r="4" fill="var(--leaf-glow)"/>
+          <path d="M36 36 C80 10 200 60 252 36" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>
+          <circle cx="252" cy="36" r="8" fill="var(--burgundy)" opacity=".8"/>
+          <circle cx="252" cy="36" r="4" fill="var(--cream)"/>
+          <text x="18" y="60" font-size="9" fill="var(--text-muted)" font-family="Manrope,sans-serif">Jungle</text>
+          <text x="232" y="60" font-size="9" fill="var(--text-muted)" font-family="Manrope,sans-serif">Tu</text>
+        </svg>
+        <p style="font-size:.83rem;font-weight:300;color:var(--text-muted)">Vei fi contactat la sosire.</p>
+      </div>`;
+      foot.innerHTML='<button class="btn-checkout" id="btn-new-order" style="background:transparent;border:1px solid var(--border);color:var(--text-secondary)">Comandă din nou</button>';
+      document.getElementById('btn-new-order').addEventListener('click',()=>{cart=[];coStep=0;updateCartUI();closeCart();});
+      const tmr=setInterval(()=>{
+        secs--;
+        const el=document.getElementById('eta-timer');
+        if(!el){clearInterval(tmr);return;}
+        if(secs<=0){el.textContent='A sosit!';clearInterval(tmr);return;}
+        el.textContent=`${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`;
+      },1000);
+    });
+  }
+}
+
+/* ── CHATBOT ─────────────────────────────────────── */
+(()=>{
+  const panel=document.getElementById('chat-panel');
+  const msgs=document.getElementById('chat-msgs');
+  const chips=document.getElementById('chat-chips');
+  const input=document.getElementById('chat-in');
+  let chipsShown=true;
+
+  const INTENTS=[
+    {kw:['vegan','vegetar','fara carne','fără carne','plant'],
+     r:'Avem câteva opțiuni excelente fără carne: <em>Salată de vinete</em>, <em>Bruschete cu roșii</em>, <em>Fasole bătută</em>, <em>Humus clasic</em>, <em>Salată Grecească</em>, <em>Salată de vară</em> și <em>Salată cu roșii și telemea</em>. Toate sunt preparate cu ingrediente proaspete, fără compromisuri.'},
+    {kw:['specialitat','recomand','ce sa iau','ce să iau','ce imi recomanzi','ce îmi recomanzi','popular'],
+     r:'Două lucruri pe care trebuie să le încerci: <em>Jungle Creamy Truffles</em> — aripioare cu pastă de trufe, gorgonzola și parmezan (49 Lei) — și <em>Jungle Spicy Cheese</em> burger cu jalapeños și brânză cu mucegai (41 Lei). Dacă ești prima dată, începe cu aripioarele.'},
+    {kw:['rezerv','masa','masa','tabel'],
+     r:'Te duc la formularul de rezervare.',
+     action:'scrollRez'},
+    {kw:['program','ore','orar','deschis','inchis','închis','închide','inchide'],
+     r:'Suntem deschiși în fiecare zi:\n<strong>Luni–Joi:</strong> 10:00–22:00\n<strong>Vineri–Sâmbătă:</strong> 10:00–23:00\n<strong>Duminică:</strong> 11:00–22:00\nÎn sărbători programul poate varia — sună-ne înainte: <strong>0750 408 779</strong>.'},
+    {kw:['alergen','alergie','alergic','fara gluten','fără gluten','intolerant'],
+     r:'Pentru alergeni detaliați, sună-ne direct la <strong>0750 408 779</strong> — îți pregătim o listă completă a ingredientelor pentru orice preparat. Ospătarul te poate ajuta și la masă.'},
+    {kw:['livr','delivery','comand','acasa','acasă','adresa','adresă'],
+     r:'Livrăm în zona Sectorul 3, București. Livrare gratuită pentru comenzi peste 100 Lei, 15 Lei altfel. Estimat: 30–40 minute. Poți comanda direct din secțiunea <em>Meniu</em> de pe această pagină.'},
+    {kw:['parcare','parcar'],
+     r:'Există parcare disponibilă pe Bd. 1 Decembrie 1918 și pe străzile laterale. Nu avem parcare proprie, dar zona are locuri în general disponibile seara.'},
+    {kw:['burger','smash','cheeseburger'],
+     r:'Burgerii noștri sunt pregătiți cu carne tocată proaspătă zilnic. Recomandăm <em>Smash Burger</em> (40 Lei) cu secret smoked sauce, sau <em>Double Cheeseburger</em> (38 Lei) dacă ții la cantitate.'},
+  ];
+
+  function addMsg(text,cls){
+    const div=document.createElement('div');
+    div.className='cmsg '+cls;
+    div.innerHTML=text.replace(/\n/g,'<br>');
+    msgs.appendChild(div);
+    msgs.scrollTop=msgs.scrollHeight;
+    return div;
+  }
+
+  function showTyping(){
+    const div=document.createElement('div');
+    div.className='cmsg typing';
+    div.innerHTML='<span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>';
+    msgs.appendChild(div);
+    msgs.scrollTop=msgs.scrollHeight;
+    return div;
+  }
+
+  function botReply(text,action){
+    const t=showTyping();
+    const delay=600+Math.random()*400;
+    setTimeout(()=>{
+      t.remove();
+      addMsg(text,'bot');
+      if(action==='scrollRez'){
+        setTimeout(()=>{
+          closeChat();
+          document.getElementById('rezervari').scrollIntoView({behavior:'smooth'});
+        },800);
+      }
+    },delay);
+  }
+
+  function handleInput(txt){
+    if(!txt.trim())return;
+    if(chipsShown){chips.style.display='none';chipsShown=false;}
+    addMsg(txt,'user');
+    input.value='';
+    const lower=txt.toLowerCase();
+    const match=INTENTS.find(i=>i.kw.some(k=>lower.includes(k)));
+    if(match)botReply(match.r,match.action||null);
+    else botReply('Pot să te ajut cu meniul, rezervări, alergeni sau program. Sau sună-ne direct: <strong>0750 408 779</strong> — răspundem mereu.');
+  }
+
+  // Opening message
+  setTimeout(()=>{
+    addMsg('Salut! Sunt asistentul Jungle. Te pot ajuta cu meniul, alergeni, rezervări sau locație. Cu ce începem?','bot');
+  },300);
+
+  chips.querySelectorAll('.chip').forEach(c=>{
+    c.addEventListener('click',()=>handleInput(c.textContent));
+  });
+
+  document.getElementById('chat-send').addEventListener('click',()=>handleInput(input.value));
+  input.addEventListener('keydown',e=>{if(e.key==='Enter')handleInput(input.value);});
+
+  function openChat(){panel.classList.add('open');}
+  function closeChat(){panel.classList.remove('open');}
+  document.getElementById('chat-btn').addEventListener('click',()=>panel.classList.toggle('open'));
+  document.getElementById('chat-close').addEventListener('click',closeChat);
+})();
+
+/* ── DELIVERY NAV LINK ───────────────────────────── */
+document.getElementById('nav-delivery-link').addEventListener('click',e=>{
+  e.preventDefault();
+  document.getElementById('meniu').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
